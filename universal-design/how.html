@@ -41,9 +41,11 @@
         <ul>
           <li><a href="#semantic">Start with semantic HTML</a></li>
           <li><a href="#six-errors">Fix the six most common errors</a></li>
+          <li><a href="#color">Color and text</a></li>
           <li><a href="#keyboard">Keyboard and focus</a></li>
           <li><a href="#forms">Forms and tables</a></li>
           <li><a href="#aria">ARIA only when you need it</a></li>
+          <li><a href="#media">Video, audio, and motion</a></li>
           <li><a href="#mobile">Mobile first CSS</a></li>
           <li><a href="#testing">Test your site</a></li>
           <li><a href="#sources">Sources</a></li>
@@ -60,6 +62,35 @@
   &lt;h1&gt;Page title&lt;/h1&gt;
 &lt;/main&gt;
 &lt;footer&gt;...&lt;/footer&gt;</code></pre>
+          <p>Inside <code>main</code>, use the most specific element that fits the content:</p>
+          <pre><code>&lt;figure&gt;
+  &lt;img src="curb-cut.webp" alt="A sidewalk ramp at a corner."&gt;
+  &lt;figcaption&gt;A curb cut in Colchester, Vermont&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;The &lt;abbr title="Americans with Disabilities Act"&gt;ADA&lt;/abbr&gt;
+became law on
+&lt;time datetime="1990-07-26"&gt;July 26, 1990&lt;/time&gt;.&lt;/p&gt;
+
+&lt;blockquote cite="https://www.w3.org/mission/accessibility/"&gt;
+  &lt;p&gt;The power of the Web is in its universality.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;Read &lt;cite&gt;The Design of Everyday Things&lt;/cite&gt;
+by Don Norman.&lt;/p&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;Alt text&lt;/dt&gt;
+  &lt;dd&gt;A short description of an image.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+          <ul>
+            <li><code>figure</code> and <code>figcaption</code> connect an image to its caption.</li>
+            <li><code>abbr</code> gives the full name of an abbreviation.</li>
+            <li><code>time</code> gives a date in a format that computers can read.</li>
+            <li><code>blockquote</code> marks a long quote, and its <code>cite</code> attribute links to the source.</li>
+            <li>The <code>cite</code> element marks the title of a book, article, or other work.</li>
+            <li><code>dl</code> pairs terms with their definitions.</li>
+          </ul>
         </section>
 
         <section id="six-errors" aria-labelledby="six-errors-heading">
@@ -109,6 +140,19 @@
           </table>
         </section>
 
+        <section id="color" aria-labelledby="color-heading">
+          <h2 id="color-heading">Color and text</h2>
+          <p>Contrast is the difference in brightness between text and its background. WCAG 2.2 Level AA sets these minimum contrast ratios:</p>
+          <ul>
+            <li>4.5:1 for normal text</li>
+            <li>3:1 for large text, which means at least 24px, or about 19px if bold</li>
+            <li>3:1 for buttons, form field borders, focus outlines, and icons</li>
+          </ul>
+          <p>Never use color as the only way to show information. Underline links instead of only changing their color. A red border alone does not work for someone who is color blind, so a form error also needs a text message.</p>
+          <p>WCAG does not set a minimum font size, but 16px, or 1rem, is a common minimum for body text. Keep the line height around 1.5 and lines under 80 characters. Avoid justified text, because the uneven gaps between words make reading harder for some people with reading or cognitive disabilities.</p>
+          <p>This site uses Atkinson Hyperlegible, a font the Braille Institute made for readers with low vision. The body text is <code>#1f2a2e</code> on <code>#fbfaf7</code>, which has a contrast ratio of about 14:1. You can check any two colors with the <a href="https://webaim.org/resources/contrastchecker/">WebAIM Contrast Checker</a>.</p>
+        </section>
+
         <section id="keyboard" aria-labelledby="keyboard-heading">
           <h2 id="keyboard-heading">Keyboard and focus</h2>
           <ul>
@@ -128,11 +172,32 @@
         <section id="aria" aria-labelledby="aria-heading">
           <h2 id="aria-heading">ARIA only when you need it</h2>
           <p>WAI-ARIA attributes add information that plain HTML does not cover. The first rule of ARIA is to use a native HTML element whenever one exists. A <code>button</code> element already works with a keyboard and a screen reader, while a <code>div</code> with <code>role="button"</code> needs extra code to do the same thing.</p>
+          <p>You can also use ARIA so screen readers announce changes on the page. When a message like "Your form was sent" appears inside an element with <code>role="status"</code>, screen readers read it out loud without moving focus.</p>
           <p>This site uses <code>aria-labelledby</code> to name each section and <code>aria-current</code> to mark the current page in the menu.</p>
+        </section>
+
+        <section id="media" aria-labelledby="media-heading">
+          <h2 id="media-heading">Video, audio, and motion</h2>
+          <p>Videos with speech need captions, and audio like podcasts needs a transcript. A transcript also works for people who are deafblind and read with a braille display. The <code>track</code> element adds captions to a video:</p>
+          <pre><code>&lt;video controls&gt;
+  &lt;source src="lecture.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="lecture.vtt"
+         srclang="en" label="English"&gt;
+&lt;/video&gt;</code></pre>
+          <p>Do not autoplay sound. If audio plays on its own for more than three seconds, WCAG requires a way to pause it or turn it down. Give users a way to pause or hide anything that moves on its own for more than five seconds. Nothing on the page should flash more than three times a second, because flashing can cause seizures.</p>
+          <p>Motion on screen can make people with vestibular disorders dizzy or sick. Phones and computers have a reduce motion setting, and CSS can check for it:</p>
+          <pre><code>@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none;
+    transition: none;
+  }
+}</code></pre>
         </section>
 
         <section id="mobile" aria-labelledby="mobile-heading">
           <h2 id="mobile-heading">Mobile first CSS</h2>
+          <p>Start every page with a viewport meta tag so phones show it at the right width. Leave out <code>maximum-scale=1</code> and <code>user-scalable=no</code>, because they stop people from zooming in.</p>
+          <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
           <p>Write the phone layout first, then add <code>min-width</code> media queries for wider screens. Use <code>rem</code> units so text grows when someone changes their browser's font size. WCAG 2.2 asks for touch targets of at least 24 by 24 CSS pixels.</p>
           <pre><code>.cards {
   display: grid;
@@ -145,6 +210,7 @@
   }
 }</code></pre>
           <p>This is the CSS for the cards on the home page. They stack on phones and appear in one row on wider screens.</p>
+          <p>Grid works best for layouts with rows and columns, like these cards. Flexbox works best for a single row of items, like the menu at the top of this page.</p>
         </section>
 
         <section id="testing" aria-labelledby="testing-heading">
@@ -167,6 +233,8 @@
             <li><a href="https://www.w3.org/TR/WCAG22/">W3C, WCAG 2.2</a></li>
             <li><a href="https://www.w3.org/TR/using-aria/">W3C, Using ARIA</a></li>
             <li><a href="https://www.w3.org/WAI/test-evaluate/easy-checks/">W3C, Easy Checks</a></li>
+            <li><a href="https://www.brailleinstitute.org/freefont/">Braille Institute, Atkinson Hyperlegible</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion">MDN, prefers-reduced-motion</a></li>
           </ul>
         </section>
       </div>

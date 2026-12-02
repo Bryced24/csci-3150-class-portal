@@ -44,6 +44,7 @@
           <li><a href="#terms">Related terms</a></li>
           <li><a href="#users">Who we design for</a></li>
           <li><a href="#assistive-tech">Assistive technology</a></li>
+          <li><a href="#personas">Personas</a></li>
           <li><a href="#norman">Norman's design concepts</a></li>
           <li><a href="#wcag">WCAG and POUR</a></li>
           <li><a href="#sources">Sources</a></li>
@@ -149,11 +150,51 @@
             <li>Voice control lets people click and type by speaking.</li>
             <li>Refreshable braille displays show text as braille.</li>
           </ul>
+          <figure>
+            <img src="images/braille-display.webp" width="1200" height="566" alt="A blue braille display in front of a laptop, with a long row of small raised pins.">
+            <figcaption>A refreshable braille display. Its pins move up and down to show one line of text in braille. Photo by Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Brno,_Universal_Learning_Design,_Braille_laptop_2_-_detail.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+          </figure>
+        </section>
+
+        <section id="personas" aria-labelledby="personas-heading">
+          <h2 id="personas-heading">Personas</h2>
+          <p>A persona is a made-up user based on research about real people. Personas help designers check if their site works for people who use the web differently than they do. These four students all use the same class website.</p>
+          <div class="personas">
+            <article class="persona">
+              <h3>Jordan, 20</h3>
+              <p>Jordan has been blind since birth. She uses VoiceOver on her laptop and skims a page by jumping from heading to heading. She needs alt text on images, and she needs buttons that are real buttons.</p>
+            </article>
+            <article class="persona">
+              <h3>Rosa, 67</h3>
+              <p>Rosa went back to school after she retired. She has low vision and arthritis, so she zooms in to 200% and has trouble clicking small links. She needs high contrast and pages that still work when she zooms in.</p>
+            </article>
+            <article class="persona">
+              <h3>Marcus, 26</h3>
+              <p>Marcus is deaf, and American Sign Language is his first language. He reads English as a second language, so long pages full of jargon slow him down. He needs captions, transcripts, and plain language.</p>
+            </article>
+            <article class="persona">
+              <h3>Sam, 19</h3>
+              <p>Sam broke his right wrist skateboarding and will wear a cast for six weeks. Until the cast comes off, he uses the keyboard with his left hand instead of a mouse. He needs a skip link and a focus outline he can see.</p>
+            </article>
+          </div>
+          <p>Now say the class posts a lecture video with no captions, and its play button is a <code>div</code> with an icon and no text. Marcus cannot follow the lecture. Jordan's screen reader has no name to read for the button, and Sam cannot reach it with the Tab key. Only Rosa can watch the video. Captions and a real <code>button</code> element with a label would fix it for the other three.</p>
         </section>
 
         <section id="norman" aria-labelledby="norman-heading">
           <h2 id="norman-heading">Norman's design concepts</h2>
-          <p>Don Norman's book <cite>The Design of Everyday Things</cite> gives designers terms for how people understand objects. A signifier shows how to use an object, like a button that looks pressable. Feedback tells people that an action worked, like a message after someone submits a form.</p>
+          <p>Don Norman's book <cite>The Design of Everyday Things</cite> gives designers terms for how people figure out how to use objects. Each concept applies to websites too.</p>
+          <dl>
+            <dt>Affordance</dt>
+            <dd>What an object lets a person do. A handle affords pulling, and a text field affords typing.</dd>
+            <dt>Visibility</dt>
+            <dd>Whether people can see how to use something. Norman calls the visible clues signifiers, like a "Push" sign on a door or an underline on a link.</dd>
+            <dt>Feedback</dt>
+            <dd>A response that shows an action worked, like an elevator button lighting up or a message after someone submits a form.</dd>
+            <dt>Mapping</dt>
+            <dd>How well controls match their results. Stove knobs laid out in the same pattern as the burners are easy to map, and so is a volume slider that turns the sound up as someone moves it right.</dd>
+            <dt>Constraints</dt>
+            <dd>Limits that prevent mistakes. A plug only fits into an outlet one way, and a date field only accepts dates.</dd>
+          </dl>
           <p>Screen reader users do not see visual signifiers. The code has to describe each control instead, so a screen reader announces a real button element as a button.</p>
         </section>
 
@@ -182,6 +223,7 @@
             <li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">W3C, Introduction to Web Accessibility</a></li>
             <li><a href="https://www.w3.org/TR/WCAG22/">W3C, WCAG 2.2</a></li>
             <li><a href="https://inclusive.microsoft.design/">Microsoft Inclusive Design</a></li>
+            <li><a href="https://www.w3.org/WAI/people-use-web/user-stories/">W3C, Stories of Web Users</a></li>
             <li>Don Norman, <cite>The Design of Everyday Things</cite></li>
             <li>Howard Kramer, <cite>Universal Design for Digital Media</cite></li>
           </ul>
